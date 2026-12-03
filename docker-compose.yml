@@ -42,7 +42,7 @@ services:
     volumes:
       - ./backend:/app
     ports:
-      - "${BACKEND_PORT:-8000}:8000"
+      - "${BACKEND_PORT:-8001}:8000"
     depends_on:
       database:
         condition: service_healthy
@@ -57,7 +57,7 @@ services:
       - ./frontend:/app
       - frontend-node-modules:/app/node_modules
     ports:
-      - "${FRONTEND_PORT:-5173}:5173"
+      - "${FRONTEND_PORT:-5174}:5173"
     depends_on:
       - backend
 
