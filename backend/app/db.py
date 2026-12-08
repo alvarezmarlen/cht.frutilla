@@ -1,18 +1,20 @@
+import os
 from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-url=URL.create(
-    drivername = "postgresql",
-    username="frutilla_user",
-    password="frutilla_secret_pass",
-    host="database",
-    database="cht_frutilla_db",
-    port=5432
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise RuntimeError("Falta la variable de entorno DATABASE_URL")
 
 Base = declarative_base()
 
-engine = create_engine(url)
-Session = sessionmaker(bind=engine)
-session = Session()
+engine = create_engine(DATABASE_URL)
+Session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+def get_db():
+    db = Session()
+    try:
+        yield db
+    finally:
+        db.close()
