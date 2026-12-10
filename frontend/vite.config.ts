@@ -15,4 +15,26 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    proxy: {
+      '/uploads': {
+        target: 'http://backend:8000',
+        changeOrigin: true,
+      },
+      '/products': {
+        target: 'http://backend:8000',
+        changeOrigin: true,
+      },
+      '/contact': {
+        target: 'http://backend:8000',
+        changeOrigin: true,
+      },
+      '/health': {
+        target: 'http://backend:8000',
+        changeOrigin: true,
+      },
+    },
+  },
 })

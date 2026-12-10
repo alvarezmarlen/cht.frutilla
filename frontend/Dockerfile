@@ -12,6 +12,7 @@ RUN npm run build
 # Etapa 2: sirve los estáticos con nginx
 FROM nginx:stable-alpine
 
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
